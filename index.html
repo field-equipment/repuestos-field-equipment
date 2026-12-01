@@ -154,7 +154,7 @@ function render(){
     const gi=start+i;
     const img=r['_img_url'];
     const iC=r['REPUESTO CRITICO']===true;
-    const sc=stockClass(r['STOCK TOTAL'],r['STOCK MÍNIMO']);
+    const sc=stockClass(r['STOCK REAL'],r['STOCK MÍNIMO']);
     const ih=img
       ? `<div class="card-img-wrap">${iC?'<span class="critico-img-badge">⚠ CRÍTICO</span>':''}<img class="card-img" src="${img}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\"card-img-placeholder\">📷 Sin imagen</div>'"></div>`
       : `<div class="card-img-wrap">${iC?'<span class="critico-img-badge">⚠ CRÍTICO</span>':''}<div class="card-img-placeholder">📷 Sin imagen</div></div>`;
@@ -168,7 +168,7 @@ function render(){
         ${r['UBICACIÓN']&&r['UBICACIÓN']!=='nan'&&r['UBICACIÓN']!=='None'?`<span class="tag tag-ubicacion">📍 ${r['UBICACIÓN']}</span>`:''}
       </div>
       <div class="card-meta">
-        <div class="meta-row"><span>Stock: <b class="${sc}">${r['STOCK TOTAL']??'—'}</b></span><span>Mín: ${r['STOCK MÍNIMO']||'—'}</span></div>
+        <div class="meta-row"><span>Stock: <b class="${sc}">${r['STOCK REAL']??'—'}</b></span><span>Mín: ${r['STOCK MÍNIMO']||'—'}</span></div>
         ${r['COSTO UNITARIO USD']?`<div class="meta-row"><span>USD <b>${Number(r['COSTO UNITARIO USD']).toFixed(2)}</b></span></div>`:''}
       </div>
     </div></div>`;
@@ -187,7 +187,7 @@ function goPage(p){const tp=Math.ceil(filtered.length/PAGE_SIZE);if(p<1||p>tp)re
 function openModal(idx){
   const r=filtered[idx];
   const iC=r['REPUESTO CRITICO']===true;
-  const sc=stockClass(r['STOCK TOTAL'],r['STOCK MÍNIMO']);
+  const sc=stockClass(r['STOCK REAL'],r['STOCK MÍNIMO']);
   const img=r['_img_url'];
   document.getElementById('modal-title').textContent=(r['DESCRIPCIÓN']||r['Producto']||'Repuesto')+(iC?' ⚠ CRÍTICO':'');
   const ih=img
@@ -207,7 +207,7 @@ function openModal(idx){
     <div class="detail-item"><span class="detail-label">Ubicación</span><span class="detail-value">${r['UBICACIÓN']!=='nan'&&r['UBICACIÓN']!=='None'?'📍 '+safe(r['UBICACIÓN']):'—'}</span></div>
     ${r['UM']||r['MEDIDA']?`<div class="detail-item"><span class="detail-label">UM / Medida</span><span class="detail-value">${safe(r['UM'])} ${safe(r['MEDIDA'])}</span></div>`:''}
     <hr class="section-divider"><div class="section-title">Stock</div>
-    <div class="detail-item"><span class="detail-label">Stock Total</span><span class="detail-value ${sc}">${r['STOCK TOTAL']??'—'}</span></div>
+    <div class="detail-item"><span class="detail-label">Stock Real</span><span class="detail-value ${sc}">${r['STOCK REAL']??'—'}</span></div>
     <div class="detail-item"><span class="detail-label">Stock Mínimo</span><span class="detail-value">${r['STOCK MÍNIMO']||'—'}</span></div>
     <div class="detail-item"><span class="detail-label">Stock Máximo</span><span class="detail-value">${r['STOCK MÁXIMO']||'—'}</span></div>
     <div class="detail-item"><span class="detail-label">Camet</span><span class="detail-value">${r['CAMET']||'—'}</span></div>
